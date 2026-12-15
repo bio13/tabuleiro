@@ -254,4 +254,7 @@ $("rulesButton").addEventListener("click",()=>$("rulesModal").showModal());
 $("resetButton").addEventListener("click",resetGame);
 $("againButton").addEventListener("click",resetGame);
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
-buildDie($("sideDie"));buildDie($("rollingDie"));setDie($("sideDie"),5,false);setDie($("rollingDie"),1,false);makeSnow();render();
+buildDie($("sideDie"));buildDie($("rollingDie"));setDie($("sideDie"),5,false);setDie($("rollingDie"),1,false);document.querySelectorAll("[data-elf]").forEach(el=>{const p=COLORS[+el.dataset.elf];el.innerHTML=elfSVG(p.color,p.skin);});
+$("comicStart").addEventListener("click",()=>$("comicModal").close());
+$("comicButton").addEventListener("click",()=>$("comicModal").showModal());
+makeSnow();render();$("comicModal").showModal();
