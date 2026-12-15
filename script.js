@@ -143,6 +143,7 @@ async function moveElf(){
   if(state.destination===null||state.moving)return;
   const idx=state.current,p=state.players[idx],run=state.run,total=state.destination-p.position;
   state.moving=true;$("diceModal").close();renderStatus();
+  if(matchMedia("(max-width:860px)").matches)document.querySelectorAll(".track-row")[idx]?.scrollIntoView({block:"center",behavior:"smooth"});
   for(let s=0;s<total;s++){
     p.position++;renderPawns(idx);
     $("activeElfState").textContent=`${p.position} de 24 casas`;

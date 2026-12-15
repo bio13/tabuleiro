@@ -105,8 +105,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 @keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 @keyframes aurora{from{opacity:.6;transform:translateX(-3%)}to{opacity:1;transform:translateX(3%)}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.snow{display:none}}
-@media(max-width:1000px){.app{grid-template-columns:150px minmax(0,1fr);padding:8px;gap:8px}.brand h1{font-size:1.4rem}.play-area{grid-template-columns:minmax(0,1fr) 165px;gap:8px}.track-row{grid-template-columns:86px minmax(0,1fr)}.elf-avatar{width:36px;height:40px}.dice-face{width:72px;height:72px;font-size:42px}.name-input input{width:84px}}
-@media(max-width:760px){.app{height:auto;grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:8px;text-align:left}.brand-mark,.side-art,.brand .kicker{display:none}.mission-counter{flex-direction:row}.setup{flex-direction:column;align-items:flex-start}.play-area{grid-template-columns:1fr}.board-heading{flex-direction:column;align-items:flex-start}.track-row{grid-template-columns:62px minmax(0,1fr);gap:4px}.elf-meta small,.elf-progress{display:none}.elf-avatar{width:30px;height:33px}.track-cells{gap:3px}.tracks{gap:6px;min-height:520px}.dice-side{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}.team-mini{margin-top:6px}.board-note{flex-direction:column}}
 
 .die3d{--s:90px;width:var(--s);height:var(--s);perspective:700px;position:relative;margin:6px auto}
 .die3d:after{content:"";position:absolute;left:10%;right:10%;bottom:-16px;height:10px;border-radius:50%;background:#0004;filter:blur(4px)}
@@ -158,3 +156,41 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .elfs span{width:23%;max-width:68px;aspect-ratio:40/44;animation:bob 1.4s ease-in-out infinite}
 .elfs span:nth-child(2){animation-delay:.2s}.elfs span:nth-child(3){animation-delay:.4s}.elfs span:nth-child(4){animation-delay:.6s}
 @media(max-width:640px){.comic{grid-template-columns:1fr}.p1,.p2,.p3,.p4{grid-column:auto}}
+
+/* ===== Responsivo ===== */
+html{-webkit-text-size-adjust:100%}
+.app{height:100vh;height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));max-width:1900px;margin:0 auto}
+.modal{max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:1600px){html{font-size:18px}.app{grid-template-columns:250px minmax(0,1fr);gap:16px}.play-area{grid-template-columns:minmax(0,1fr) 260px;gap:16px}.track-row{grid-template-columns:150px minmax(0,1fr)}.elf-avatar{width:58px;height:63px}}
+@media(min-width:861px) and (max-width:1100px){.app{grid-template-columns:165px minmax(0,1fr);gap:8px}.brand h1{font-size:1.45rem}.brand-mark{width:46px;height:46px;font-size:26px}.play-area{grid-template-columns:minmax(0,1fr) 172px;gap:8px}.track-row{grid-template-columns:92px minmax(0,1fr)}.elf-avatar{width:36px;height:40px}.elf-meta strong{font-size:.95rem}.track-cells{gap:4px}.dice-side{padding:10px 8px}.dice-side h2{font-size:1.35rem}#sideDie{--s:54px!important}.name-input input{width:84px}.milestone-key{font-size:.64rem;gap:8px}.setup{flex-wrap:wrap}}
+@media(max-width:860px){
+.app{height:auto;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,1fr);overflow:visible;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px}
+.brand{flex:1 1 100%;display:flex;align-items:center;gap:10px;text-align:left}
+.brand-mark{width:42px;height:42px;font-size:24px;margin:0;flex:none}.brand .kicker,.side-art{display:none}.brand h1{font-size:1.5rem;margin:0}
+.mission-counter{flex-direction:row;gap:6px;padding:7px 10px;font-size:.95rem}.mission-counter strong{font-size:1.3rem}
+.top-button{flex:1;min-height:44px;padding:10px 8px}.top-button:hover{transform:none}
+.main{gap:8px}
+.setup{flex-direction:column;align-items:stretch}.name-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.name-input input{width:100%}.start-button{grid-column:1/-1;min-height:46px}
+.play-area{display:flex;flex-direction:column;gap:10px}
+.board-panel{min-height:0}.board-heading{flex-direction:column;align-items:flex-start;gap:4px}
+.tracks{display:flex;flex-direction:column;gap:10px;flex:none}
+.track-row{grid-template-columns:92px minmax(0,1fr)}.track-cells{grid-template-rows:none}.track-cell{aspect-ratio:1/.92}
+.dice-side{order:-1;position:sticky;top:6px;z-index:20;display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center;text-align:left;padding:10px 12px;box-shadow:0 8px 22px #0007}
+.dice-side-top{grid-column:1/-1}.active-elf{grid-row:2/4;grid-column:1;margin:0;width:58px;height:64px}
+.dice-side h2{grid-column:2;grid-row:2;margin:0;font-size:1.4rem}.dice-side>p.dice-help{display:none}.dice-side>p#activeElfState{grid-column:2;grid-row:3}
+.dice-launch{grid-column:3;grid-row:2/4;margin:0;padding:6px 8px}.dice-launch:not(:disabled):hover{transform:none;background:transparent}
+.team-mini{grid-column:1/-1;margin-top:6px;padding-top:8px}#sideDie{--s:52px!important}
+}
+@media(max-width:560px){
+.brand h1{font-size:1.3rem}.mission-counter small{display:none}
+.track-row{grid-template-columns:1fr;gap:6px}
+.elf-card{flex-direction:row;justify-content:flex-start;gap:8px;padding:5px 9px;text-align:left}.elf-avatar{width:30px;height:33px}
+.elf-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.elf-progress{flex:1 0 100%}
+.track-cells{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.cell-number{font-size:.76rem;left:4px}.marker{font-size:.78rem}
+.board-panel{padding:14px 9px 8px}.board-note{flex-direction:column;gap:4px}.milestone-key{font-size:.66rem;gap:8px}
+.team-mini{display:none}.dice-side{padding:8px 10px}.active-elf{width:46px;height:52px}.dice-side h2{font-size:1.2rem}
+.dice-launch-label{font-size:.7rem}#sideDie{--s:46px!important}
+.modal{padding:20px 16px}.modal h2{font-size:1.7rem}.rolling-die{margin:12px auto}
+}
+@media(max-width:360px){.track-cells{gap:3px}.name-list{grid-template-columns:1fr}.top-button{font-size:.76rem}}
