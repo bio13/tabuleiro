@@ -143,7 +143,6 @@ async function moveElf(){
   if(state.destination===null||state.moving)return;
   const idx=state.current,p=state.players[idx],run=state.run,total=state.destination-p.position;
   state.moving=true;$("diceModal").close();renderStatus();
-  if(matchMedia("(max-width:860px)").matches)document.querySelectorAll(".track-row")[idx]?.scrollIntoView({block:"center",behavior:"smooth"});
   for(let s=0;s<total;s++){
     p.position++;renderPawns(idx);
     $("activeElfState").textContent=`${p.position} de 24 casas`;
@@ -255,7 +254,4 @@ $("rulesButton").addEventListener("click",()=>$("rulesModal").showModal());
 $("resetButton").addEventListener("click",resetGame);
 $("againButton").addEventListener("click",resetGame);
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
-buildDie($("sideDie"));buildDie($("rollingDie"));setDie($("sideDie"),5,false);setDie($("rollingDie"),1,false);document.querySelectorAll("[data-elf]").forEach(el=>{const p=COLORS[+el.dataset.elf];el.innerHTML=elfSVG(p.color,p.skin);});
-$("comicStart").addEventListener("click",()=>$("comicModal").close());
-$("comicButton").addEventListener("click",()=>$("comicModal").showModal());
-makeSnow();render();$("comicModal").showModal();
+buildDie($("sideDie"));buildDie($("rollingDie"));setDie($("sideDie"),5,false);setDie($("rollingDie"),1,false);makeSnow();render();

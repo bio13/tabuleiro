@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1f3f">
   <title>Operação Conserta Natal!</title>
   <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,6 @@
     <nav class="side" aria-label="Menu da missão">
       <div class="brand"><div class="brand-mark">🎄</div><span class="kicker">Missão cooperativa no Polo Norte</span><h1>Operação Conserta Natal!</h1></div>
       <div class="mission-counter"><span>🎁</span><strong id="challengeCount">0/24</strong><small>desafios feitos</small></div>
-      <button class="top-button" id="comicButton">📖 História</button>
       <button class="top-button" id="rulesButton">ⓘ Regras</button>
       <button class="top-button" id="resetButton">↻ Reiniciar</button>
       <div class="side-art" aria-hidden="true">🏔️<br>🦌 🛷</div>
@@ -52,31 +51,6 @@
       </section>
     </main>
   </div>
-
-  <dialog class="modal comic-modal" id="comicModal">
-    <span class="kicker">Antes da missão</span><h2>A noite em que o Natal quebrou</h2>
-    <div class="comic">
-      <figure class="panel p1" style="--i:0"><div class="art">
-        <svg viewBox="0 0 220 130" role="img" aria-label="Oficina do Papai Noel sob a aurora, no Polo Norte">
-          <rect width="220" height="130" fill="#0b1f3f"/><ellipse cx="60" cy="20" rx="70" ry="14" fill="#5fe3c0" opacity=".25"/><ellipse cx="170" cy="14" rx="60" ry="10" fill="#b58cff" opacity=".3"/>
-          <g fill="#fff"><circle cx="20" cy="30" r="1.5"/><circle cx="90" cy="14" r="1.2"/><circle cx="150" cy="38" r="1.5"/><circle cx="200" cy="52" r="1.2"/><circle cx="120" cy="22" r="1"/></g>
-          <circle cx="188" cy="26" r="11" fill="#fff4c2"/><path d="M0 108Q60 94 120 106T220 100V130H0Z" fill="#f4fbff"/>
-          <rect x="70" y="62" width="76" height="48" fill="#c23a3a"/><path d="M62 64L108 34L154 64Z" fill="#17386e"/><rect x="124" y="36" width="12" height="20" fill="#8a2a2a"/>
-          <rect x="82" y="74" width="20" height="18" rx="2" fill="#ffd966"/><rect x="116" y="82" width="18" height="28" rx="3" fill="#6b3b1f"/>
-          <path d="M26 110L40 74L54 110ZM30 96L40 66L50 96Z" fill="#1f5a45"/><circle cx="40" cy="66" r="3" fill="#f2c14e"/>
-          <g fill="#fff" opacity=".8"><circle cx="130" cy="28" r="4"/><circle cx="136" cy="18" r="5"/></g>
-        </svg></div><figcaption>Dezembro, no Polo Norte. A oficina do Papai Noel brilha!</figcaption></figure>
-      <figure class="panel p2" style="--i:1"><div class="art art2"><span class="gear">⚙️</span><span class="boom">CRAC!</span><span class="fly f1">🧸</span><span class="fly f2">🎁</span><span class="fly f3">🚂</span></div><figcaption>Mas a máquina de presentes quebrou!</figcaption></figure>
-      <figure class="panel p3" style="--i:2"><div class="art">
-        <svg viewBox="0 0 70 80" class="santa" role="img" aria-label="Papai Noel">
-          <path d="M35 6Q52 14 56 34H14Q18 14 35 6Z" fill="#d63f3f"/><circle cx="35" cy="6" r="5" fill="#fff"/><rect x="12" y="30" width="46" height="9" rx="4.5" fill="#fff"/>
-          <circle cx="35" cy="46" r="15" fill="#f6cfae"/><path d="M18 46Q18 76 35 76Q52 76 52 46Q44 56 35 54Q26 56 18 46Z" fill="#fff"/>
-          <circle cx="29" cy="44" r="1.8" fill="#263a30"/><circle cx="41" cy="44" r="1.8" fill="#263a30"/><circle cx="35" cy="49" r="3.2" fill="#e8847c"/><path d="M27 55Q35 60 43 55" stroke="#c9c9c9" stroke-width="2" fill="none"/>
-        </svg><span class="bubble">Elfos, preciso de vocês!</span></div><figcaption>O Papai Noel chama a equipe mais rápida da oficina.</figcaption></figure>
-      <figure class="panel p4" style="--i:3"><div class="art"><div class="elfs"><span data-elf="0"></span><span data-elf="1"></span><span data-elf="2"></span><span data-elf="3"></span></div><span class="bubble b4">Vamos salvar o Natal!</span></div><figcaption>Cada elfo anda 24 casas e vence 6 desafios. Juntos, eles consertam tudo!</figcaption></figure>
-    </div>
-    <button class="modal-primary" id="comicStart">Começar a missão</button>
-  </dialog>
 
   <dialog class="modal dice-modal" id="diceModal">
     <span class="kicker">Movimento do elfo</span><h2 id="diceModalTitle">A vez de Rosa!</h2>
