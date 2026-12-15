@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3f">
+  <title>Operação Conserta Natal!</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="app">
+    <nav class="side" aria-label="Menu da missão">
+      <div class="brand"><div class="brand-mark">🎄</div><span class="kicker">Missão cooperativa no Polo Norte</span><h1>Operação Conserta Natal!</h1></div>
+      <div class="mission-counter"><span>🎁</span><strong id="challengeCount">0/24</strong><small>desafios feitos</small></div>
+      <button class="top-button" id="rulesButton">ⓘ Regras</button>
+      <button class="top-button" id="resetButton">↻ Reiniciar</button>
+      <div class="side-art" aria-hidden="true">🏔️<br>🦌 🛷</div>
+    </nav>
+
+    <main class="main">
+      <section class="setup" id="setupPanel">
+        <div class="setup-copy"><h2>Quem são os quatro elfos?</h2><p>Personalizem os nomes antes de começar a missão.</p></div>
+        <div class="name-list">
+          <label class="name-input rose"><span>Elfo Rosa</span><input id="name-rose" maxlength="15" value="Rosa"></label>
+          <label class="name-input blue"><span>Elfo Azul</span><input id="name-blue" maxlength="15" value="Azul"></label>
+          <label class="name-input green"><span>Elfo Verde</span><input id="name-green" maxlength="15" value="Verde"></label>
+          <label class="name-input red"><span>Elfo Vermelho</span><input id="name-red" maxlength="15" value="Vermelho"></label>
+          <button class="start-button" id="startButton">Começar! ✨</button>
+        </div>
+      </section>
+
+      <section class="play-area">
+        <div class="board-panel">
+          <div class="board-heading"><h2>Trilhas dos elfos</h2><div class="milestone-key"><span>⭐ Casa de desafio (a cada 4)</span><span>🏁 Chegada</span></div></div>
+          <div class="tracks" id="tracks" aria-label="Quatro trilhas independentes de 24 casas"></div>
+          <div class="board-note"><span>🏁 Quem termina sua trilha espera a equipe.</span><span id="waitingStatus">Todos ainda estão na jornada!</span></div>
+        </div>
+
+        <aside class="dice-side">
+          <div class="dice-side-top"><span class="kicker">Sua jogada</span><span class="turn-pill" id="turnPill">Elfo 1</span></div>
+          <div class="active-elf" id="activeElfIcon"></div>
+          <h2 id="activeElfName">Rosa</h2>
+          <p id="activeElfState">Pronto para jogar</p>
+          <button class="dice-launch" id="diceLaunch" aria-label="Abrir dado e sortear movimento">
+            <div class="die3d idle" id="sideDie" style="--s:64px"></div><span class="dice-launch-label">Lançar dado</span>
+          </button>
+          <p class="dice-help">Toque no dado para sortear de 1 a 6.</p>
+          <div class="team-mini"><div><b>Progresso da equipe</b><strong id="teamPercent">0%</strong></div><div class="team-bar"><i id="teamBar"></i></div><small id="teamArrival">0 de 4 elfos na chegada</small></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal dice-modal" id="diceModal">
+    <span class="kicker">Movimento do elfo</span><h2 id="diceModalTitle">A vez de Rosa!</h2>
+    <div class="die3d stage" id="rollingDie" style="--s:104px"></div>
+    <div class="roll-badge" id="rollBadge" aria-live="polite"></div>
+    <p id="diceModalText">O dado está pronto. Vamos sortear?</p>
+    <button class="modal-primary" id="rollNowButton">Rolar o dado</button>
+    <button class="modal-primary hidden" id="moveButton">Avançar <span id="moveAmount"></span> casas</button>
+    <button class="modal-secondary hidden" id="cancelDiceButton">Fechar</button>
+  </dialog>
+
+  <dialog class="modal" id="challengeModal">
+    <div class="modal-emoji" id="challengeEmoji"></div><span class="kicker" id="challengeKind"></span>
+    <h2 id="challengeTitle"></h2><p id="challengeText"></p>
+    <div class="answers hidden" id="answers"></div>
+    <div class="physical-box hidden" id="physicalBox"><b>✋ Agora é de verdade!</b><br>Façam juntos e toquem em concluído quando terminarem.</div>
+    <button class="modal-primary hidden" id="challengeComplete">✓ Desafio concluído</button>
+  </dialog>
+
+  <dialog class="modal rules-modal" id="rulesModal">
+    <button class="modal-close" data-close="rulesModal" aria-label="Fechar">×</button><span class="kicker">Regras da missão</span><h2>Como jogar?</h2>
+    <ol>
+      <li>Há quatro trilhas independentes, uma para cada elfo. Cada trilha tem 24 casas.</li>
+      <li>Na sua vez, toque no dado à direita. Ele abre no centro, gira em 3D e sorteia de 1 a 6.</li>
+      <li>O elfo avança casa por casa o número sorteado e sempre para nas casas ⭐ (4, 8, 12, 16, 20 e 24).</li>
+      <li>Em cada casa ⭐ sai um desafio novo: uma pergunta fácil sobre animais, cores ou lugares, ou uma brincadeira de pegar um objeto de uma cor ou imitar um animal.</li>
+      <li>Nenhum desafio se repete durante a partida.</li>
+      <li>Depois do desafio da casa 24, o elfo fica na chegada e não joga mais.</li>
+      <li>Todos vencem juntos quando os quatro elfos concluírem suas trilhas e seus seis desafios.</li>
+    </ol>
+    <div class="physical-box">As perguntas são respondidas na tela, de preferência em grupo. Só os desafios de pegar um objeto ou imitar um animal acontecem fora da tela.</div>
+  </dialog>
+
+  <dialog class="modal victory-modal" id="victoryModal">
+    <div class="victory-art">🎅 🎄 🎁</div><span class="kicker">Missão cumprida</span><h2>O Natal está salvo!</h2>
+    <p>Os quatro elfos completaram suas trilhas e todos os 24 desafios. A oficina está organizada!</p>
+    <button class="modal-primary" id="againButton">Jogar novamente</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
